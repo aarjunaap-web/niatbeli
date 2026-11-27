@@ -1,0 +1,40 @@
+{
+  "beli": {
+    "Administrative": 8,
+    "Administrative_Duration": 310.0666667,
+    "Informational": 1,
+    "Informational_Duration": 49.4,
+    "ProductRelated": 71,
+    "ProductRelated_Duration": 1441.974535,
+    "BounceRates": 0.003013699,
+    "ExitRates": 0.009218133,
+    "PageValues": 48.30461627,
+    "SpecialDay": 0.0,
+    "Month": "Oct",
+    "OperatingSystems": 1,
+    "Browser": 1,
+    "Region": 2,
+    "TrafficType": 20,
+    "VisitorType": "Returning_Visitor",
+    "Weekend": true
+  },
+  "tidak": {
+    "Administrative": 0,
+    "Administrative_Duration": 0.0,
+    "Informational": 0,
+    "Informational_Duration": 0.0,
+    "ProductRelated": 2,
+    "ProductRelated_Duration": 35.0,
+    "BounceRates": 0.0,
+    "ExitRates": 0.05,
+    "PageValues": 0.0,
+    "SpecialDay": 0.0,
+    "Month": "Nov",
+    "OperatingSystems": 2,
+    "Browser": 2,
+    "Region": 1,
+    "TrafficType": 10,
+    "VisitorType": "New_Visitor",
+    "Weekend": false
+  }
+}

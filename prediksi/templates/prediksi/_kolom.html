@@ -1,0 +1,6 @@
+<div class="kolom">
+  <label for="{{ k.id_for_label }}">{{ k.label }}</label>
+  {{ k }}
+  {% if k.help_text %}<small>{{ k.help_text }}</small>{% endif %}
+  {% for pesan in k.errors %}<p class="galat">{{ pesan }}</p>{% endfor %}
+</div>

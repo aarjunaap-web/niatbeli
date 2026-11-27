@@ -1,0 +1,78 @@
+{
+  "jumlah_awal": 12330,
+  "jumlah_bersih": 12205,
+  "duplikat": 125,
+  "persen_beli": 15.632937320770177,
+  "jumlah_latih": 8543,
+  "jumlah_uji": 3662,
+  "model_dipakai": "Random Forest",
+  "ambang": 0.6,
+  "perbandingan": [
+    {
+      "nama": "Regresi Logistik",
+      "ambang": 0.63,
+      "f1_cv": 0.638095238095238,
+      "akurasi": 0.8825778263244128,
+      "precision": 0.6187290969899666,
+      "recall": 0.6468531468531469,
+      "f1": 0.6324786324786325,
+      "roc_auc": 0.8981815918709122,
+      "tp": 370,
+      "tn": 2862,
+      "fp": 228,
+      "fn": 202
+    },
+    {
+      "nama": "Decision Tree",
+      "ambang": 0.77,
+      "f1_cv": 0.6718972895863052,
+      "akurasi": 0.891589295466958,
+      "precision": 0.6427406199021207,
+      "recall": 0.6888111888111889,
+      "f1": 0.6649789029535865,
+      "roc_auc": 0.9189159141829045,
+      "tp": 394,
+      "tn": 2871,
+      "fp": 219,
+      "fn": 178
+    },
+    {
+      "nama": "Random Forest",
+      "ambang": 0.6,
+      "f1_cv": 0.6774406332453826,
+      "akurasi": 0.8828509011469142,
+      "precision": 0.601418439716312,
+      "recall": 0.7412587412587412,
+      "f1": 0.6640563821456539,
+      "roc_auc": 0.9241926358431213,
+      "tp": 424,
+      "tn": 2809,
+      "fp": 281,
+      "fn": 148
+    }
+  ],
+  "pembanding": {
+    "akurasi": 0.843801201529219,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "tp": 0,
+    "tn": 3090,
+    "fp": 0,
+    "fn": 572
+  },
+  "tanpa_pagevalues": {
+    "nama": "Random Forest",
+    "ambang": 0.54,
+    "akurasi": 0.730202075368651,
+    "precision": 0.31261261261261264,
+    "recall": 0.6066433566433567,
+    "f1": 0.4126040428061831,
+    "roc_auc": 0.774087967049132,
+    "tp": 347,
+    "tn": 2327,
+    "fp": 763,
+    "fn": 225
+  }
+}

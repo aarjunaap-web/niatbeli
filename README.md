@@ -1,0 +1,55 @@
+# NiatBeli: Prediksi Niat Beli Pengunjung Toko Online
+
+Proyek akhir individu mata kuliah Sistem Cerdas, Politeknik Negeri Madiun.
+Pembuat: Arjuna Anggara Putra (NIM 253307052).
+
+## Masalah yang diselesaikan
+Hanya sebagian kecil pengunjung toko online yang membeli. NiatBeli memperkirakan apakah satu sesi kunjungan akan berakhir dengan pembelian.
+
+## Dataset
+- Sumber: UCI Machine Learning Repository, *Online Shoppers Purchasing Intention* (C. Sakar, Y. Kastro): https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset
+- DOI: https://doi.org/10.24432/C5F88Q
+- Lisensi: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Jumlah data: 12.330 sesi, 17 fitur, 1 target (`Revenue`). Setelah 125 baris kembar dibuang: 12.205 sesi, 15,6% membeli.
+- Hanya datanya yang diambil dari sumber. Program dibuat untuk proyek ini.
+
+## Metode
+Klasifikasi *machine learning* dengan scikit-learn.
+- Preprocessing: buang baris kembar, `StandardScaler` untuk 10 kolom angka, `OneHotEncoder` untuk 7 kolom kategori.
+- Pembagian data: 70% latih (8.543), 30% uji (3.662), *stratified*, `random_state=42`.
+- Ketidakseimbangan kelas: `class_weight="balanced"`.
+- Ambang keputusan tiap model dipilih dari validasi silang 5 lipatan pada data latih.
+- Model yang dipakai dipilih dari F1 validasi silang tertinggi: **Random Forest** (ambang 0,60).
+
+## Hasil & evaluasi (data uji)
+| Model | F1 validasi silang | Akurasi | Precision | Recall | F1 uji | ROC AUC |
+|---|---|---|---|---|---|---|
+| Regresi Logistik | 0,638 | 88,3% | 61,9% | 64,7% | 63,2% | 0,898 |
+| Decision Tree | 0,672 | 89,2% | 64,3% | 68,9% | 66,5% | 0,919 |
+| **Random Forest** | **0,677** | 88,3% | 60,1% | 74,1% | 66,4% | 0,924 |
+| Selalu menebak "tidak membeli" | - | 84,4% | 0% | 0% | 0% | 0,500 |
+
+Confusion matrix Random Forest: TP 424, TN 2.809, FP 281, FN 148.
+
+Percobaan tanpa `PageValues` (Random Forest): F1 41,3%, precision 31,3%, recall 60,7%, ROC AUC 0,774.
+
+## Refleksi singkat
+- **Berhasil:** Random Forest menemukan 74,1% pembeli di data uji. F1-nya 66,4%, sedangkan tebakan "tidak membeli" terus-menerus mendapat 0%.
+- **Wawasan:** akurasi saja menipu karena datanya tidak seimbang.
+- **Kurang berhasil:** precision 60,1%, jadi sekitar 4 dari 10 tebakan "membeli" ternyata salah. Selisih dengan Decision Tree sangat kecil; F1 uji Decision Tree bahkan 0,1 poin lebih tinggi. Random Forest tetap dipakai karena pilihan ditentukan oleh validasi silang, bukan data uji.
+- **Keterbatasan:** model sangat bergantung pada `PageValues`, yang dihitung dengan memperhitungkan transaksi dan belum tentu tersedia saat sesi berlangsung. Data hanya dari satu toko, tanpa bulan Januari dan April.
+- **Rencana perbaikan:** mencari fitur perilaku yang tersedia saat kunjungan berlangsung, mencoba model lain, dan menguji dengan data toko lain.
+
+## Struktur proyek
+```
+latih_model.py        melatih dan mengevaluasi model
+data/                 dataset CSV
+config/               pengaturan Django
+prediksi/forms.py     formulir dan validasi
+prediksi/layanan.py   memuat model dan menghitung prediksi
+prediksi/views.py     logika halaman
+prediksi/templates/   tampilan HTML
+prediksi/static/      CSS
+prediksi/ml/          model, ringkasan metrik, contoh data
+prediksi/tests.py     pengujian
+```

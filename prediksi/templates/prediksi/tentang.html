@@ -1,0 +1,26 @@
+{% extends "prediksi/base.html" %}
+{% block judul %}Tentang | NiatBeli{% endblock %}
+{% block isi %}
+  <h1>Tentang proyek</h1>
+  <h2>Masalah</h2>
+  <p>Banyak orang mengunjungi toko online, tetapi hanya sebagian kecil yang membeli. Aplikasi ini memperkirakan sesi mana yang cenderung berakhir dengan pembelian.</p>
+  <h2>Dataset</h2>
+  <p>Online Shoppers Purchasing Intention Dataset, UCI Machine Learning Repository, oleh C. Sakar dan Y. Kastro.
+     <a href="https://doi.org/10.24432/C5F88Q">DOI 10.24432/C5F88Q</a>. Lisensi CC BY 4.0.
+     Jumlah awal {{ r.jumlah_awal }} sesi, dipakai {{ r.jumlah_bersih }} sesi.</p>
+  <h2>Cara kerja</h2>
+  <ol>
+    <li>Baris kembar dibuang.</li>
+    <li>Kolom angka disamakan skalanya, kolom kategori diubah menjadi kolom 0/1.</li>
+    <li>Tiga model dibandingkan: Regresi Logistik, Decision Tree, dan Random Forest.</li>
+    <li>Model yang dipakai: {{ r.model_dipakai }}.</li>
+  </ol>
+  <h2>Batasan</h2>
+  <ul>
+    <li>Data berasal dari satu toko online selama sekitar satu tahun. Hasilnya belum tentu berlaku di toko lain.</li>
+    <li>Data bulan Januari dan April tidak ada.</li>
+    <li>Arti kode browser, sistem operasi, wilayah, dan sumber kunjungan tidak dijelaskan di data.</li>
+    <li>Model sangat bergantung pada PageValues.</li>
+  </ul>
+  <p>Proyek individu mata kuliah Sistem Cerdas, Politeknik Negeri Madiun.<br>Arjuna Anggara Putra (NIM 253307052).</p>
+{% endblock %}

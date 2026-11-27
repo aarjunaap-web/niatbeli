@@ -1,0 +1,46 @@
+{% extends "prediksi/base.html" %}
+{% block judul %}Evaluasi | NiatBeli{% endblock %}
+{% block isi %}
+  <h1>Evaluasi model</h1>
+  <p>Setelah {{ r.duplikat }} baris kembar dibuang, tersisa {{ r.jumlah_bersih }} sesi.
+     Data dibagi 70% latih ({{ r.jumlah_latih }}) dan 30% uji ({{ r.jumlah_uji }}) secara <em>stratified</em>.
+     Hanya {{ r.persen_beli|floatformat:1 }}% sesi yang membeli.</p>
+
+  <h2>Perbandingan pada data uji</h2>
+  <div class="gulir">
+    <table>
+      <tr><th>Model</th><th>F1 validasi silang</th><th>Akurasi</th><th>Precision</th><th>Recall</th><th>F1 uji</th><th>ROC AUC</th></tr>
+      {% for m in daftar %}
+        <tr {% if m.nama == r.model_dipakai %}class="dipakai"{% endif %}>
+          <td>{{ m.nama }}</td><td>{{ m.f1_cv|floatformat:3 }}</td>
+          <td>{{ m.akurasi|floatformat:1 }}%</td><td>{{ m.precision|floatformat:1 }}%</td>
+          <td>{{ m.recall|floatformat:1 }}%</td><td>{{ m.f1|floatformat:1 }}%</td>
+          <td>{{ m.roc_auc|floatformat:3 }}</td>
+        </tr>
+      {% endfor %}
+      <tr><td>Pembanding: selalu "tidak membeli"</td><td>-</td>
+        <td>{{ pembanding.akurasi|floatformat:1 }}%</td><td>0%</td><td>0%</td><td>0%</td><td>0,500</td></tr>
+    </table>
+  </div>
+  <p><strong>{{ r.model_dipakai }}</strong> dipilih karena F1 validasi silangnya paling tinggi. Pemilihan hanya memakai data latih, sehingga data uji tidak ikut menentukan.</p>
+  <p>Akurasi saja menipu: menebak "tidak membeli" terus-menerus sudah benar {{ pembanding.akurasi|floatformat:1 }}%, padahal tidak menemukan satu pun pembeli.</p>
+
+  <h2>Confusion matrix {{ r.model_dipakai }}</h2>
+  <div class="gulir">
+    <table class="matriks">
+      <tr><th></th><th>Ditebak tidak</th><th>Ditebak beli</th></tr>
+      <tr><th>Asli tidak</th><td class="benar">TN: {{ dipakai.tn }}</td><td class="salah">FP: {{ dipakai.fp }}</td></tr>
+      <tr><th>Asli beli</th><td class="salah">FN: {{ dipakai.fn }}</td><td class="benar">TP: {{ dipakai.tp }}</td></tr>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Recall {{ dipakai.recall|floatformat:1 }}%</strong>: bagian pembeli asli yang berhasil ditemukan.</li>
+    <li><strong>Precision {{ dipakai.precision|floatformat:1 }}%</strong>: dari yang ditebak membeli, bagian yang benar membeli.</li>
+  </ul>
+
+  <h2>Percobaan tanpa PageValues</h2>
+  <p>Tanpa kolom PageValues, model terbaik ({{ tanpa.nama }}) hanya mencapai F1 {{ tanpa.f1|floatformat:1 }}%,
+     precision {{ tanpa.precision|floatformat:1 }}%, recall {{ tanpa.recall|floatformat:1 }}%, dan ROC AUC {{ tanpa.roc_auc|floatformat:3 }}.
+     Artinya model sangat bergantung pada kolom ini.</p>
+  <p>PageValues dihitung Google Analytics dengan memperhitungkan nilai transaksi. Nilai ini belum tentu tersedia saat kunjungan masih berlangsung, jadi hasil utama bisa terlalu optimistis untuk prediksi langsung.</p>
+{% endblock %}

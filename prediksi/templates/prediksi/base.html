@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}NiatBeli{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'prediksi/style.css' %}">
+</head>
+<body>
+  <header>
+    <a class="merek" href="{% url 'beranda' %}">NiatBeli</a>
+    <nav>
+      <a href="{% url 'beranda' %}">Prediksi</a>
+      <a href="{% url 'evaluasi' %}">Evaluasi</a>
+      <a href="{% url 'tentang' %}">Tentang</a>
+    </nav>
+  </header>
+  <main>{% block isi %}{% endblock %}</main>
+  <footer>
+    Data: <a href="https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset">UCI Online Shoppers Purchasing Intention</a>
+    (Sakar &amp; Kastro), lisensi <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  </footer>
+</body>
+</html>

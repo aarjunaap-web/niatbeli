@@ -1,0 +1,59 @@
+{% extends "prediksi/base.html" %}
+{% block judul %}Prediksi | NiatBeli{% endblock %}
+{% block isi %}
+  <h1>Apakah pengunjung ini akan membeli?</h1>
+  <p>Isi data satu sesi kunjungan toko online, lalu model <em>machine learning</em> memperkirakan apakah sesi itu berakhir dengan pembelian.</p>
+  <p>Coba dengan data nyata:
+    <a class="tombol-kecil" href="?contoh=beli">Contoh sesi membeli</a>
+    <a class="tombol-kecil" href="?contoh=tidak">Contoh sesi tidak membeli</a>
+  </p>
+
+  {% if hasil %}
+    <section class="hasil {% if hasil.akan_beli %}beli{% else %}tidak{% endif %}" aria-live="polite">
+      <h2>{% if hasil.akan_beli %}Diperkirakan MEMBELI{% else %}Diperkirakan TIDAK MEMBELI{% endif %}</h2>
+      <p>Skor model untuk kelas "membeli": <strong>{{ hasil.peluang|floatformat:1 }} dari 100</strong>.
+         Batas keputusan: {{ hasil.ambang|floatformat:0 }}.</p>
+      <meter min="0" max="100" value="{{ hasil.peluang|stringformat:'.1f' }}"></meter>
+      <small>Skor ini bukan peluang pasti, karena model memberi bobot lebih pada kelas "membeli".</small>
+    </section>
+  {% elif form.errors %}
+    <p class="galat">Ada isian yang perlu diperbaiki. Lihat pesan di bawah kolomnya.</p>
+  {% endif %}
+
+  <form method="post" action="{% url 'beranda' %}" novalidate>
+    {% csrf_token %}
+    <fieldset>
+      <legend>Halaman yang dibuka</legend>
+      <div class="kisi">
+        {% include "prediksi/_kolom.html" with k=form.Administrative %}
+        {% include "prediksi/_kolom.html" with k=form.Administrative_Duration %}
+        {% include "prediksi/_kolom.html" with k=form.Informational %}
+        {% include "prediksi/_kolom.html" with k=form.Informational_Duration %}
+        {% include "prediksi/_kolom.html" with k=form.ProductRelated %}
+        {% include "prediksi/_kolom.html" with k=form.ProductRelated_Duration %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Perilaku kunjungan</legend>
+      <div class="kisi">
+        {% include "prediksi/_kolom.html" with k=form.BounceRates %}
+        {% include "prediksi/_kolom.html" with k=form.ExitRates %}
+        {% include "prediksi/_kolom.html" with k=form.PageValues %}
+        {% include "prediksi/_kolom.html" with k=form.SpecialDay %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Waktu dan pengunjung</legend>
+      <div class="kisi">
+        {% include "prediksi/_kolom.html" with k=form.Month %}
+        {% include "prediksi/_kolom.html" with k=form.VisitorType %}
+        {% include "prediksi/_kolom.html" with k=form.Weekend %}
+        {% include "prediksi/_kolom.html" with k=form.OperatingSystems %}
+        {% include "prediksi/_kolom.html" with k=form.Browser %}
+        {% include "prediksi/_kolom.html" with k=form.Region %}
+        {% include "prediksi/_kolom.html" with k=form.TrafficType %}
+      </div>
+    </fieldset>
+    <button type="submit">Prediksi</button>
+  </form>
+{% endblock %}

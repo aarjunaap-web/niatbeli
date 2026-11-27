@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NiatBeli adalah demo machine learning untuk memahami pola sesi kunjungan toko online.">
+  <meta name="theme-color" content="#f8faf8">
   <title>{% block judul %}NiatBeli{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'prediksi/style.css' %}">
 </head>
 <body>
-  <header>
-    <a class="merek" href="{% url 'beranda' %}">NiatBeli</a>
-    <nav>
-      <a href="{% url 'beranda' %}">Prediksi</a>
-      <a href="{% url 'evaluasi' %}">Evaluasi</a>
-      <a href="{% url 'tentang' %}">Tentang</a>
-    </nav>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="{% url 'beranda' %}" aria-label="NiatBeli, beranda"><span class="brand-mark">N</span><span>Niat<span class="brand-accent">Beli</span><small>INSIGHT BELANJA ONLINE</small></span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="{% url 'beranda' %}" {% if request.resolver_match.url_name == 'beranda' %}aria-current="page"{% endif %}>Beranda</a>
+        <a href="{% url 'prediksi' %}" {% if request.resolver_match.url_name == 'prediksi' %}aria-current="page"{% endif %}>Prediksi</a>
+        <a href="{% url 'data' %}" {% if request.resolver_match.url_name == 'data' %}aria-current="page"{% endif %}>Data</a>
+        <a href="{% url 'evaluasi' %}" {% if request.resolver_match.url_name == 'evaluasi' %}aria-current="page"{% endif %}>Evaluasi</a>
+        <a href="{% url 'tentang' %}" {% if request.resolver_match.url_name == 'tentang' %}aria-current="page"{% endif %}>Tentang</a>
+      </nav>
+      <a class="nav-cta" href="{% url 'prediksi' %}">Coba demo <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
   <main>{% block isi %}{% endblock %}</main>
-  <footer>
-    Data: <a href="https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset">UCI Online Shoppers Purchasing Intention</a>
-    (Sakar &amp; Kastro), lisensi <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  <footer class="site-footer">
+    <div class="footer-main"><a class="brand footer-brand" href="{% url 'beranda' %}"><span class="brand-mark">N</span><span>Niat<span class="brand-accent">Beli</span><small>DEMO SISTEM CERDAS</small></span></a><p>Proyek pembelajaran klasifikasi sesi belanja online.<br>Hasil prediksi adalah keluaran model, bukan kepastian.</p><div class="footer-nav"><a href="{% url 'data' %}">Sumber data</a><a href="{% url 'evaluasi' %}">Evaluasi</a><a href="{% url 'tentang' %}">Tentang proyek</a></div></div>
+    <div class="footer-bottom"><span>© NiatBeli · Politeknik Negeri Madiun</span><span>Dataset: <a href="https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset" target="_blank" rel="noopener">UCI Machine Learning Repository</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></div>
   </footer>
 </body>
 </html>

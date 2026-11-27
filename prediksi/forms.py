@@ -8,8 +8,8 @@ PENGUNJUNG = [("Returning_Visitor", "Pengunjung lama"),
               ("New_Visitor", "Pengunjung baru"), ("Other", "Lainnya")]
 
 
-def jumlah(label):
-    return forms.IntegerField(label=label, min_value=0, max_value=1000, initial=0)
+def jumlah(label, bantuan="Jumlah halaman dalam satu sesi kunjungan."):
+    return forms.IntegerField(label=label, min_value=0, max_value=1000, initial=0, help_text=bantuan)
 
 
 def angka(label, maksimum, bantuan=""):
@@ -25,23 +25,23 @@ def kode(label, terakhir):
 
 
 class SesiForm(forms.Form):
-    Administrative = jumlah("Jumlah halaman akun/administrasi")
-    Administrative_Duration = angka("Lama di halaman administrasi (detik)", 100000)
-    Informational = jumlah("Jumlah halaman informasi")
-    Informational_Duration = angka("Lama di halaman informasi (detik)", 100000)
-    ProductRelated = jumlah("Jumlah halaman produk")
-    ProductRelated_Duration = angka("Lama di halaman produk (detik)", 100000)
-    BounceRates = angka("Bounce rate", 1, "Desimal, misalnya 0.02 berarti 2%")
-    ExitRates = angka("Exit rate", 1, "Desimal, misalnya 0.04 berarti 4%")
-    PageValues = angka("Page value", 1000, "Nilai halaman dari Google Analytics")
-    SpecialDay = angka("Kedekatan hari spesial", 1, "0 = jauh, 1 = sangat dekat")
+    Administrative = jumlah("Halaman administrasi")
+    Administrative_Duration = angka("Waktu di halaman administrasi (detik)", 100000, "Total waktu pada halaman akun atau administrasi.")
+    Informational = jumlah("Halaman informasi")
+    Informational_Duration = angka("Waktu di halaman informasi (detik)", 100000, "Total waktu pada halaman informasi.")
+    ProductRelated = jumlah("Halaman produk")
+    ProductRelated_Duration = angka("Waktu di halaman produk (detik)", 100000, "Total waktu pada halaman produk.")
+    BounceRates = angka("Bounce rate", 1, "Masukkan desimal dari 0 sampai 1. Contoh: 0.02 berarti 2%.")
+    ExitRates = angka("Exit rate", 1, "Masukkan desimal dari 0 sampai 1. Contoh: 0.04 berarti 4%.")
+    PageValues = angka("Page value", 1000, "Nilai dari Google Analytics. Fitur ini dapat memakai informasi transaksi, jadi belum tentu tersedia saat sesi berlangsung.")
+    SpecialDay = angka("Kedekatan dengan hari khusus", 1, "0 berarti tidak dekat; 1 berarti tepat pada hari khusus.")
     Month = forms.ChoiceField(label="Bulan", choices=BULAN, initial="Nov")
     VisitorType = forms.ChoiceField(label="Jenis pengunjung", choices=PENGUNJUNG)
-    Weekend = forms.BooleanField(label="Berkunjung di akhir pekan", required=False)
-    OperatingSystems = kode("Sistem operasi", 8)
-    Browser = kode("Browser", 13)
-    Region = kode("Wilayah", 9)
-    TrafficType = kode("Sumber kunjungan", 20)
+    Weekend = forms.BooleanField(label="Kunjungan terjadi pada akhir pekan", required=False)
+    OperatingSystems = kode("Kode sistem operasi", 8)
+    Browser = kode("Kode browser", 13)
+    Region = kode("Kode wilayah", 9)
+    TrafficType = kode("Kode sumber kunjungan", 20)
 
     def clean(self):
         """Lama kunjungan tidak mungkin ada jika tidak ada halaman yang dibuka."""

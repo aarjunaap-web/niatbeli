@@ -53,3 +53,25 @@ prediksi/static/      CSS
 prediksi/ml/          model, ringkasan metrik, contoh data
 prediksi/tests.py     pengujian
 ```
+
+## Cara menjalankan aplikasi
+
+Pastikan Python 3.12 atau lebih baru sudah terpasang. Dari folder proyek, jalankan perintah berikut di PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+python manage.py runserver
+```
+
+Buka `http://127.0.0.1:8000/` di browser. Halaman **Beranda** menjelaskan alur proyek; pilih **Prediksi** untuk mencoba data contoh atau mengisi data sesi, **Data** untuk melihat sumber dan variabel, serta **Evaluasi** untuk membaca hasil pengujian model.
+
+## Cara membaca demo
+
+1. Dari Beranda, pilih **Mulai prediksi**.
+2. Di halaman Prediksi, pilih salah satu sesi contoh. Contoh akan mengisi kolom; tekan **Lihat hasil prediksi** untuk menjalankan model.
+3. Baca hasil sebagai keluaran model, bukan kepastian pembelian. Skor kelas membeli bukan probabilitas yang terkalibrasi.
+4. Gunakan halaman Data, Evaluasi, dan Tentang untuk melihat sumber, metode, metrik, serta keterbatasannya.
+
+Formulir lengkap memakai variabel analitik dari dataset, sehingga bukan formulir survei untuk pengunjung umum. Nilai kode browser, wilayah, sistem operasi, dan sumber trafik hanya mengikuti kode dataset.

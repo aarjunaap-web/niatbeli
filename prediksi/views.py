@@ -6,6 +6,12 @@ from .layanan import muat_json, prediksi
 
 
 def beranda(request):
+    """Halaman pengantar agar pengunjung tahu tujuan aplikasi sebelum mencoba."""
+    r = muat_json("ringkasan.json")
+    return render(request, "prediksi/beranda.html", {"r": r})
+
+
+def halaman_prediksi(request):
     hasil = None
     if request.method == "POST":  # tombol "Prediksi" ditekan
         form = SesiForm(request.POST)
@@ -15,7 +21,9 @@ def beranda(request):
         # ?contoh=beli atau ?contoh=tidak mengisi formulir dengan data nyata
         contoh = muat_json("contoh.json").get(request.GET.get("contoh"))
         form = SesiForm(initial=contoh)
-    return render(request, "prediksi/beranda.html", {"form": form, "hasil": hasil})
+        if contoh:
+            hasil = prediksi(contoh)
+    return render(request, "prediksi/prediksi.html", {"form": form, "hasil": hasil})
 
 
 def persen(metrik):
@@ -38,4 +46,13 @@ def evaluasi(request):
 
 
 def tentang(request):
-    return render(request, "prediksi/tentang.html", {"r": muat_json("ringkasan.json")})
+    r = muat_json("ringkasan.json")
+    dipakai = next(m for m in r["perbandingan"] if m["nama"] == r["model_dipakai"])
+    return render(request, "prediksi/tentang.html", {
+        "r": r,
+        "precision": dipakai["precision"] * 100,
+    })
+
+
+def data(request):
+    return render(request, "prediksi/data.html", {"r": muat_json("ringkasan.json")})

@@ -1,0 +1,52 @@
+{% extends "prediksi/base.html" %}
+{% block judul %}Coba prediksi | NiatBeli{% endblock %}
+{% block isi %}
+  <div class="page-heading">
+    <span class="eyebrow">RUANG COBA</span>
+    <h1>Prediksi satu sesi kunjungan</h1>
+    <p>Gunakan ringkasan analitik sebuah sesi. Kalau belum punya datanya, pilih salah satu contoh di bawah untuk melihat prosesnya.</p>
+  </div>
+
+  <section class="notice-card"><span class="notice-mark">i</span><div><strong>Demo pembelajaran, bukan alat keputusan toko.</strong><p>Data pada formulir ini tidak disimpan. Untuk prediksi yang bermakna, gunakan angka analitik yang sesuai. Hasil model bukan kepastian.</p></div></section>
+
+  <section class="sample-section" aria-labelledby="contoh-title">
+    <div class="sample-heading"><div><span class="eyebrow">TANPA DATA SENDIRI?</span><h2 id="contoh-title">Mulai dari contoh</h2></div><p>Pilih contoh untuk langsung melihat hasil. Datanya tetap bisa dibuka dan diubah.</p></div>
+    <div class="sample-grid">
+      <a class="sample-card sample-buy" href="?contoh=beli"><span class="sample-symbol">↗</span><span><strong>Sesi dengan pola membeli</strong><small>Contoh kunjungan dengan aktivitas produk dan nilai halaman lebih tinggi.</small></span><span class="sample-chevron">→</span></a>
+      <a class="sample-card sample-no" href="?contoh=tidak"><span class="sample-symbol">○</span><span><strong>Sesi dengan pola tidak membeli</strong><small>Contoh kunjungan singkat dengan aktivitas produk yang lebih sedikit.</small></span><span class="sample-chevron">→</span></a>
+    </div>
+    {% if request.GET.contoh %}<p class="sample-loaded">Contoh sesi sudah dijalankan. Buka bagian isian jika ingin memeriksa atau mengubah angkanya.</p>{% endif %}
+  </section>
+
+  {% if hasil %}
+    <section class="result-card {% if hasil.akan_beli %}result-buy{% else %}result-no{% endif %}" aria-live="polite">
+      <div class="result-heading"><span class="result-icon">{% if hasil.akan_beli %}↗{% else %}○{% endif %}</span><div><span class="eyebrow">HASIL MODEL</span><h2>{% if hasil.akan_beli %}Cenderung berakhir dengan pembelian{% else %}Cenderung tidak berakhir dengan pembelian{% endif %}</h2></div></div>
+      <div class="result-score"><div><span>Skor model untuk kelas membeli</span><strong>{{ hasil.peluang|floatformat:1 }}<small>/ 100</small></strong></div><div class="score-track"><span style="width: {{ hasil.peluang|stringformat:'.1f' }}%"></span></div></div>
+      <p>Keputusan dibuat dengan ambang {{ hasil.ambang|floatformat:0 }}. Skor ini menunjukkan keluaran model, <strong>bukan peluang pasti</strong> bahwa pengunjung akan membeli.</p>
+    </section>
+  {% elif form.errors %}
+    <div class="form-alert" role="alert"><strong>Ada isian yang perlu diperbaiki.</strong> Pesan koreksi muncul tepat di bawah kolom terkait.</div>
+  {% endif %}
+
+  <details class="manual-entry" {% if form.errors %}open{% endif %}><summary>{% if hasil %}Lihat dan ubah data sesi{% else %}Isi data sesi sendiri{% endif %}</summary>
+  <form class="prediction-form" method="post" action="{% url 'prediksi' %}" novalidate>
+    {% csrf_token %}
+    <div class="form-title"><div><span class="eyebrow">INPUT SESI</span><h2>Ringkasan kunjungan</h2></div><span class="required-note">Isi berdasarkan analitik sesi</span></div>
+    <fieldset><legend><span class="fieldset-number">01</span> Halaman yang dibuka</legend><p class="fieldset-help">Jumlah halaman dan total waktu yang dihabiskan pada masing-masing jenis halaman.</p><div class="kisi">
+      {% include "prediksi/_kolom.html" with k=form.Administrative %}{% include "prediksi/_kolom.html" with k=form.Administrative_Duration %}
+      {% include "prediksi/_kolom.html" with k=form.Informational %}{% include "prediksi/_kolom.html" with k=form.Informational_Duration %}
+      {% include "prediksi/_kolom.html" with k=form.ProductRelated %}{% include "prediksi/_kolom.html" with k=form.ProductRelated_Duration %}
+    </div></fieldset>
+    <fieldset><legend><span class="fieldset-number">02</span> Perilaku kunjungan</legend><p class="fieldset-help">Angka ini biasanya berasal dari alat analitik website.</p><div class="kisi">
+      {% include "prediksi/_kolom.html" with k=form.BounceRates %}{% include "prediksi/_kolom.html" with k=form.ExitRates %}{% include "prediksi/_kolom.html" with k=form.PageValues %}{% include "prediksi/_kolom.html" with k=form.SpecialDay %}
+    </div></fieldset>
+    <fieldset><legend><span class="fieldset-number">03</span> Waktu dan jenis pengunjung</legend><p class="fieldset-help">Pilih kategori yang tersedia. Kode mengikuti kategori dalam dataset UCI.</p><div class="kisi">
+      {% include "prediksi/_kolom.html" with k=form.Month %}{% include "prediksi/_kolom.html" with k=form.VisitorType %}{% include "prediksi/_kolom.html" with k=form.Weekend %}
+    </div></fieldset>
+    <details class="technical-fields"><summary>Pengaturan teknis (kode perangkat dan sumber kunjungan)</summary><p class="fieldset-help">Kode numerik dipakai dataset; nama asli tiap kode tidak tersedia. Biarkan nilai contoh jika kamu tidak memiliki informasi ini.</p><div class="kisi">
+      {% include "prediksi/_kolom.html" with k=form.OperatingSystems %}{% include "prediksi/_kolom.html" with k=form.Browser %}{% include "prediksi/_kolom.html" with k=form.Region %}{% include "prediksi/_kolom.html" with k=form.TrafficType %}
+    </div></details>
+    <div class="form-actions"><p>Semua perhitungan berjalan dari model demo yang sudah dilatih.</p><button class="button button-primary" type="submit">Lihat hasil prediksi <span aria-hidden="true">→</span></button></div>
+  </form>
+  </details>
+{% endblock %}

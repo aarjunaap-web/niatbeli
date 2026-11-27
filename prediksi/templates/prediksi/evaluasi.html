@@ -1,46 +1,18 @@
 {% extends "prediksi/base.html" %}
-{% block judul %}Evaluasi | NiatBeli{% endblock %}
+{% block judul %}Evaluasi model | NiatBeli{% endblock %}
 {% block isi %}
-  <h1>Evaluasi model</h1>
-  <p>Setelah {{ r.duplikat }} baris kembar dibuang, tersisa {{ r.jumlah_bersih }} sesi.
-     Data dibagi 70% latih ({{ r.jumlah_latih }}) dan 30% uji ({{ r.jumlah_uji }}) secara <em>stratified</em>.
-     Hanya {{ r.persen_beli|floatformat:1 }}% sesi yang membeli.</p>
-
-  <h2>Perbandingan pada data uji</h2>
-  <div class="gulir">
-    <table>
-      <tr><th>Model</th><th>F1 validasi silang</th><th>Akurasi</th><th>Precision</th><th>Recall</th><th>F1 uji</th><th>ROC AUC</th></tr>
-      {% for m in daftar %}
-        <tr {% if m.nama == r.model_dipakai %}class="dipakai"{% endif %}>
-          <td>{{ m.nama }}</td><td>{{ m.f1_cv|floatformat:3 }}</td>
-          <td>{{ m.akurasi|floatformat:1 }}%</td><td>{{ m.precision|floatformat:1 }}%</td>
-          <td>{{ m.recall|floatformat:1 }}%</td><td>{{ m.f1|floatformat:1 }}%</td>
-          <td>{{ m.roc_auc|floatformat:3 }}</td>
-        </tr>
-      {% endfor %}
-      <tr><td>Pembanding: selalu "tidak membeli"</td><td>-</td>
-        <td>{{ pembanding.akurasi|floatformat:1 }}%</td><td>0%</td><td>0%</td><td>0%</td><td>0,500</td></tr>
-    </table>
+  <div class="page-heading"><span class="eyebrow">PEMERIKSAAN MODEL</span><h1>Seberapa baik model bekerja?</h1><p>Model diuji pada sesi yang tidak dipakai untuk melatihnya. Metrik berikut membantu melihat hasil dengan lebih lengkap daripada akurasi saja.</p></div>
+  <section class="notice-card"><span class="notice-mark">i</span><div><strong>Data tidak seimbang.</strong><p>Hanya {{ r.persen_beli|floatformat:1 }}% sesi pada data bersih yang berujung membeli. Karena itu, model yang selalu menebak “tidak membeli” pun tampak akurat {{ pembanding.akurasi|floatformat:1 }}%, tetapi gagal menemukan pembeli.</p></div></section>
+  <div class="data-facts eval-facts">
+    <article><span>DATA UNTUK MELATIH</span><strong>{{ r.jumlah_latih|floatformat:0 }}</strong><small>70% data, dibagi berimbang</small></article>
+    <article><span>DATA UNTUK MENGUJI</span><strong>{{ r.jumlah_uji|floatformat:0 }}</strong><small>30% data, tidak ikut melatih</small></article>
+    <article><span>MODEL YANG DIPAKAI</span><strong class="model-name">{{ r.model_dipakai }}</strong><small>dipilih dari validasi silang</small></article>
+    <article><span>F1 PADA DATA UJI</span><strong>{{ dipakai.f1|floatformat:1 }}%</strong><small>gabungan precision dan recall</small></article>
   </div>
-  <p><strong>{{ r.model_dipakai }}</strong> dipilih karena F1 validasi silangnya paling tinggi. Pemilihan hanya memakai data latih, sehingga data uji tidak ikut menentukan.</p>
-  <p>Akurasi saja menipu: menebak "tidak membeli" terus-menerus sudah benar {{ pembanding.akurasi|floatformat:1 }}%, padahal tidak menemukan satu pun pembeli.</p>
-
-  <h2>Confusion matrix {{ r.model_dipakai }}</h2>
-  <div class="gulir">
-    <table class="matriks">
-      <tr><th></th><th>Ditebak tidak</th><th>Ditebak beli</th></tr>
-      <tr><th>Asli tidak</th><td class="benar">TN: {{ dipakai.tn }}</td><td class="salah">FP: {{ dipakai.fp }}</td></tr>
-      <tr><th>Asli beli</th><td class="salah">FN: {{ dipakai.fn }}</td><td class="benar">TP: {{ dipakai.tp }}</td></tr>
-    </table>
-  </div>
-  <ul>
-    <li><strong>Recall {{ dipakai.recall|floatformat:1 }}%</strong>: bagian pembeli asli yang berhasil ditemukan.</li>
-    <li><strong>Precision {{ dipakai.precision|floatformat:1 }}%</strong>: dari yang ditebak membeli, bagian yang benar membeli.</li>
-  </ul>
-
-  <h2>Percobaan tanpa PageValues</h2>
-  <p>Tanpa kolom PageValues, model terbaik ({{ tanpa.nama }}) hanya mencapai F1 {{ tanpa.f1|floatformat:1 }}%,
-     precision {{ tanpa.precision|floatformat:1 }}%, recall {{ tanpa.recall|floatformat:1 }}%, dan ROC AUC {{ tanpa.roc_auc|floatformat:3 }}.
-     Artinya model sangat bergantung pada kolom ini.</p>
-  <p>PageValues dihitung Google Analytics dengan memperhitungkan nilai transaksi. Nilai ini belum tentu tersedia saat kunjungan masih berlangsung, jadi hasil utama bisa terlalu optimistis untuk prediksi langsung.</p>
+  <section class="content-section"><h2>Perbandingan model</h2><p>Model dipilih berdasarkan F1 validasi silang pada data latih, sebelum data uji dibuka.</p><div class="gulir"><table><thead><tr><th>Model</th><th>F1 validasi</th><th>Akurasi</th><th>Precision</th><th>Recall</th><th>F1 uji</th><th>ROC AUC</th></tr></thead><tbody>
+    {% for m in daftar %}<tr {% if m.nama == r.model_dipakai %}class="dipakai"{% endif %}><td>{{ m.nama }}{% if m.nama == r.model_dipakai %} · dipakai{% endif %}</td><td>{{ m.f1_cv|floatformat:3 }}</td><td>{{ m.akurasi|floatformat:1 }}%</td><td>{{ m.precision|floatformat:1 }}%</td><td>{{ m.recall|floatformat:1 }}%</td><td>{{ m.f1|floatformat:1 }}%</td><td>{{ m.roc_auc|floatformat:3 }}</td></tr>{% endfor %}
+    <tr><td>Selalu menebak “tidak membeli”</td><td>—</td><td>{{ pembanding.akurasi|floatformat:1 }}%</td><td>0%</td><td>0%</td><td>0%</td><td>0,500</td></tr>
+  </tbody></table></div><ul><li><strong>Precision {{ dipakai.precision|floatformat:1 }}%</strong>: seberapa sering tebakan “membeli” memang benar.</li><li><strong>Recall {{ dipakai.recall|floatformat:1 }}%</strong>: bagian pembeli asli yang berhasil ditemukan.</li></ul></section>
+  <section class="content-section"><h2>Rincian tebakan Random Forest</h2><p>Setiap sesi uji jatuh ke salah satu dari empat hasil berikut.</p><div class="gulir"><table class="matriks"><thead><tr><th>Hasil sebenarnya</th><th>Ditebak tidak membeli</th><th>Ditebak membeli</th></tr></thead><tbody><tr><th>Tidak membeli</th><td class="benar">TN: {{ dipakai.tn }} · benar</td><td class="salah">FP: {{ dipakai.fp }} · alarm palsu</td></tr><tr><th>Membeli</th><td class="salah">FN: {{ dipakai.fn }} · terlewat</td><td class="benar">TP: {{ dipakai.tp }} · ditemukan</td></tr></tbody></table></div></section>
+  <section class="caution-card"><span class="caution-icon">!</span><div><h2>Batas penting: PageValues</h2><p>Ketika fitur ini dihilangkan, F1 Random Forest turun dari {{ dipakai.f1|floatformat:1 }}% menjadi {{ tanpa.f1|floatformat:1 }}%. Ini menunjukkan model sangat bergantung pada PageValues. Nilai tersebut dihitung dengan memperhitungkan nilai transaksi, sehingga mungkin belum tersedia saat sesi masih berlangsung. Hasil demo ini lebih tepat dipahami sebagai latihan analisis data, bukan prediksi langsung untuk operasional toko.</p></div></section>
 {% endblock %}

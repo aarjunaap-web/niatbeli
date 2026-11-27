@@ -1,26 +1,10 @@
 {% extends "prediksi/base.html" %}
-{% block judul %}Tentang | NiatBeli{% endblock %}
+{% block judul %}Tentang proyek | NiatBeli{% endblock %}
 {% block isi %}
-  <h1>Tentang proyek</h1>
-  <h2>Masalah</h2>
-  <p>Banyak orang mengunjungi toko online, tetapi hanya sebagian kecil yang membeli. Aplikasi ini memperkirakan sesi mana yang cenderung berakhir dengan pembelian.</p>
-  <h2>Dataset</h2>
-  <p>Online Shoppers Purchasing Intention Dataset, UCI Machine Learning Repository, oleh C. Sakar dan Y. Kastro.
-     <a href="https://doi.org/10.24432/C5F88Q">DOI 10.24432/C5F88Q</a>. Lisensi CC BY 4.0.
-     Jumlah awal {{ r.jumlah_awal }} sesi, dipakai {{ r.jumlah_bersih }} sesi.</p>
-  <h2>Cara kerja</h2>
-  <ol>
-    <li>Baris kembar dibuang.</li>
-    <li>Kolom angka disamakan skalanya, kolom kategori diubah menjadi kolom 0/1.</li>
-    <li>Tiga model dibandingkan: Regresi Logistik, Decision Tree, dan Random Forest.</li>
-    <li>Model yang dipakai: {{ r.model_dipakai }}.</li>
-  </ol>
-  <h2>Batasan</h2>
-  <ul>
-    <li>Data berasal dari satu toko online selama sekitar satu tahun. Hasilnya belum tentu berlaku di toko lain.</li>
-    <li>Data bulan Januari dan April tidak ada.</li>
-    <li>Arti kode browser, sistem operasi, wilayah, dan sumber kunjungan tidak dijelaskan di data.</li>
-    <li>Model sangat bergantung pada PageValues.</li>
-  </ul>
-  <p>Proyek individu mata kuliah Sistem Cerdas, Politeknik Negeri Madiun.<br>Arjuna Anggara Putra (NIM 253307052).</p>
+  <div class="page-heading"><span class="eyebrow">TENTANG NIATBELI</span><h1>Dari data sesi menjadi sebuah perkiraan.</h1><p>NiatBeli adalah proyek akhir individu mata kuliah Sistem Cerdas. Aplikasi ini mendemonstrasikan klasifikasi machine learning dengan data terbuka.</p></div>
+  <section class="content-section"><span class="eyebrow">MASALAH</span><h2>Memahami sesi belanja online</h2><p>Dalam dataset, hanya sebagian sesi kunjungan yang berakhir dengan pembelian. Proyek ini mempelajari apakah pola halaman, durasi, dan kategori pengunjung dapat membantu membedakan sesi yang membeli dan yang tidak.</p></section>
+  <section class="content-section"><span class="eyebrow">CARA KERJA</span><h2>Langkah model</h2><div class="data-group-grid method-steps"><article class="data-group"><span class="data-group-no">01 · SIAPKAN</span><h3>Bersihkan data</h3><p>Baris duplikat dibuang. Kolom angka dan kategori diproses dengan langkah yang dipelajari dari data latih.</p></article><article class="data-group"><span class="data-group-no">02 · LATIH</span><h3>Bandingkan model</h3><p>Regresi Logistik, Decision Tree, dan Random Forest dibandingkan memakai validasi silang.</p></article><article class="data-group"><span class="data-group-no">03 · UJI</span><h3>Periksa hasil</h3><p>Data uji terpisah dipakai untuk menghitung precision, recall, F1, akurasi, dan ROC AUC.</p></article></div></section>
+  <section class="content-section"><span class="eyebrow">MODEL TERPILIH</span><h2>{{ r.model_dipakai }}</h2><p>Model ini dipilih karena memiliki F1 validasi silang tertinggi. Batas keputusan yang digunakan adalah {{ r.ambang|floatformat:2 }}. Model menyimpan pipeline preprocessing bersama algoritmanya agar input di aplikasi diproses dengan cara yang sama seperti saat pelatihan.</p><a class="text-link" href="{% url 'evaluasi' %}">Lihat rincian evaluasi <span aria-hidden="true">→</span></a></section>
+  <section class="caution-card"><span class="caution-icon">!</span><div><h2>Keterbatasan dan refleksi</h2><ul><li>Data berasal dari satu toko online, dan pola belanja toko lain dapat berbeda.</li><li>Precision model {{ r.model_dipakai }} adalah {{ precision|floatformat:1 }}%; sebagian tebakan membeli masih keliru.</li><li>PageValues sangat memengaruhi hasil, padahal fitur tersebut mungkin baru diketahui setelah transaksi.</li><li>Rencana perbaikan: mencari fitur yang tersedia selama sesi berlangsung dan mengevaluasi model pada data dari toko lain.</li></ul></div></section>
+  <div class="project-credit"><span class="eyebrow">PENGEMBANG</span><p><strong>Arjuna Anggara Putra · 253307052</strong><br>Proyek individu · Sistem Cerdas · Politeknik Negeri Madiun</p></div>
 {% endblock %}

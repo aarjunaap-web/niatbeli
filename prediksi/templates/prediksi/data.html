@@ -1,0 +1,27 @@
+{% extends "prediksi/base.html" %}
+{% block judul %}Data yang digunakan | NiatBeli{% endblock %}
+{% block isi %}
+  <div class="page-heading">
+    <span class="eyebrow">SUMBER &amp; KONTEKS</span>
+    <h1>Data di balik prediksi</h1>
+    <p>NiatBeli belajar dari catatan sesi pengunjung toko online. Halaman ini menjelaskan apa yang direkam data tersebut dan apa batas penggunaannya.</p>
+  </div>
+  <section class="data-source-card">
+    <div class="source-mark">UCI</div><div class="source-copy"><span class="eyebrow">DATASET TERBUKA</span><h2>Online Shoppers Purchasing Intention</h2><p>Dataset sesi belanja online yang disediakan UCI Machine Learning Repository, disusun oleh C. Sakar dan Y. Kastro.</p><div class="source-links"><a href="https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset" target="_blank" rel="noopener">Buka halaman dataset UCI ↗</a><a href="https://doi.org/10.24432/C5F88Q" target="_blank" rel="noopener">Lihat DOI ↗</a></div></div>
+  </section>
+  <div class="data-facts">
+    <article><span>JUMLAH AWAL</span><strong>{{ r.jumlah_awal|floatformat:0 }}</strong><small>sesi kunjungan</small></article>
+    <article><span>SETELAH PEMBERSIHAN</span><strong>{{ r.jumlah_bersih|floatformat:0 }}</strong><small>125 baris kembar dibuang</small></article>
+    <article><span>FITUR MASUKAN</span><strong>17</strong><small>variabel sesi</small></article>
+    <article><span>SESI BERUJUNG BELI</span><strong>{{ r.persen_beli|floatformat:1 }}%</strong><small>kelas lebih sedikit</small></article>
+  </div>
+  <section class="section-block data-groups"><div class="section-heading"><div><span class="eyebrow">APA YANG DIBACA MODEL?</span><h2>Ringkasan sesi, bukan identitas orang</h2></div><p>Setiap baris menggambarkan satu kunjungan. Model mempelajari pola dari ringkasan aktivitas dan kategori sesi.</p></div>
+    <div class="data-group-grid">
+      <article class="data-group"><span class="data-group-no">01</span><h3>Halaman &amp; durasi</h3><p>Jumlah halaman administrasi, informasi, dan produk yang dibuka, beserta waktu kunjungan pada halaman tersebut.</p></article>
+      <article class="data-group"><span class="data-group-no">02</span><h3>Pola keluar halaman</h3><p>Bounce rate, exit rate, page value, dan kedekatan kunjungan dengan hari khusus.</p></article>
+      <article class="data-group"><span class="data-group-no">03</span><h3>Waktu &amp; kategori</h3><p>Bulan, akhir pekan atau bukan, tipe pengunjung, serta kode browser, sistem operasi, wilayah, dan sumber trafik.</p></article>
+    </div>
+  </section>
+  <section class="caution-card"><span class="caution-icon">!</span><div><h2>Hal yang perlu diketahui</h2><ul><li>Data berasal dari satu toko online dan periode sekitar satu tahun. Polanya belum tentu sama dengan toko lain.</li><li>Januari dan April tidak ada di data, dan arti nama di balik beberapa kode kategori tidak dijelaskan.</li><li><strong>PageValues</strong> dihitung dengan memperhitungkan nilai transaksi. Karena itu nilainya mungkin belum tersedia saat sebuah sesi masih berlangsung.</li><li>Dataset berlisensi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>. Sumber data dicantumkan untuk atribusi.</li></ul></div></section>
+  <div class="page-cta"><p>Ingin tahu bagaimana data ini diproses dan model dievaluasi?</p><a class="text-link" href="{% url 'evaluasi' %}">Lihat evaluasi model <span aria-hidden="true">→</span></a></div>
+{% endblock %}

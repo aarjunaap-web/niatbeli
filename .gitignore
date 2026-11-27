@@ -6,3 +6,5 @@ __pycache__/
 venv/
 staticfiles/
 .vercel
+
+PANDUAN_VIDEO.md

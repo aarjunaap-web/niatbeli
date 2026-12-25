@@ -145,3 +145,21 @@ legend{display:flex;align-items:center;gap:10px;padding:0;color:var(--ink);font:
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 .eval-facts .model-name{font-size:18px;letter-spacing:-.035em}.content-section>ul{padding-left:18px}.content-section>ul li{margin-top:7px}.project-credit{display:flex;align-items:start;gap:22px;margin-top:28px;padding:20px 0;border-top:1px solid var(--line)}.project-credit p{margin:0;color:var(--muted);font-size:11px}.project-credit strong{color:var(--ink)}
 .manual-entry{margin-top:22px}.manual-entry>summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 20px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--green-dark);font-size:13px;font-weight:700;cursor:pointer;list-style:none}.manual-entry>summary::-webkit-details-marker{display:none}.manual-entry>summary:after{content:"+";display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#edf4ef;color:var(--green);font-size:17px}.manual-entry[open]>summary{border-radius:11px 11px 0 0}.manual-entry[open]>summary:after{content:"−"}.manual-entry .prediction-form{margin-top:0;border-radius:0 0 12px 12px}
+
+/* Perbaikan tata letak hero, overflow mobile, dan penanda ambang skor */
+main{overflow-x:clip}
+.hero-visual{min-height:395px;padding-bottom:44px}
+.visual-badge{right:0;bottom:56px}
+.visual-caption{left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap}
+
+/* Garis batas ambang 60% dan pembeda warna hasil "tidak membeli" */
+.score-track{position:relative;overflow:visible}
+.score-track::after{content:"";position:absolute;left:60%;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--ink);opacity:.45}
+.result-no .score-track span{background:#c57b45}
+
+@media(max-width:600px){
+  .nav-shell nav a{white-space:nowrap}
+  .hero-visual{min-height:340px;padding-bottom:42px}
+  .visual-badge{right:0;bottom:48px}
+  .visual-caption{left:50%;bottom:6px;transform:translateX(-50%);font-size:9px;white-space:nowrap}
+}

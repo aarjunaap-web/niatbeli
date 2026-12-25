@@ -10,8 +10,8 @@
     <div class="source-mark">UCI</div><div class="source-copy"><span class="eyebrow">DATASET TERBUKA</span><h2>Online Shoppers Purchasing Intention</h2><p>Dataset sesi belanja online yang disediakan UCI Machine Learning Repository, disusun oleh C. Sakar dan Y. Kastro.</p><div class="source-links"><a href="https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset" target="_blank" rel="noopener">Buka halaman dataset UCI ↗</a><a href="https://doi.org/10.24432/C5F88Q" target="_blank" rel="noopener">Lihat DOI ↗</a></div></div>
   </section>
   <div class="data-facts">
-    <article><span>JUMLAH AWAL</span><strong>{{ r.jumlah_awal|floatformat:0 }}</strong><small>sesi kunjungan</small></article>
-    <article><span>SETELAH PEMBERSIHAN</span><strong>{{ r.jumlah_bersih|floatformat:0 }}</strong><small>125 baris kembar dibuang</small></article>
+    <article><span>JUMLAH AWAL</span><strong>{{ r.jumlah_awal|floatformat:"0g" }}</strong><small>sesi kunjungan</small></article>
+    <article><span>SETELAH PEMBERSIHAN</span><strong>{{ r.jumlah_bersih|floatformat:"0g" }}</strong><small>125 baris kembar dibuang</small></article>
     <article><span>FITUR MASUKAN</span><strong>17</strong><small>variabel sesi</small></article>
     <article><span>SESI BERUJUNG BELI</span><strong>{{ r.persen_beli|floatformat:1 }}%</strong><small>kelas lebih sedikit</small></article>
   </div>

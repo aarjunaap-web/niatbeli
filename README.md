@@ -1,7 +1,9 @@
 # NiatBeli: Prediksi Niat Beli Pengunjung Toko Online
 
-Proyek akhir individu mata kuliah Sistem Cerdas, Politeknik Negeri Madiun.
-Pembuat: Arjuna Anggara Putra (NIM 253307052).
+Aplikasi web *machine learning* untuk memperkirakan apakah sesi kunjungan pengunjung toko online akan berakhir dengan pembelian. Dibuat sebagai proyek akhir individu mata kuliah Sistem Cerdas, D3 Teknologi Informasi, Politeknik Negeri Madiun.
+
+- **Demo Live:** https://niatbeli.vercel.app/
+- **Pembuat:** Arjuna Anggara Putra
 
 ## Masalah yang diselesaikan
 Hanya sebagian kecil pengunjung toko online yang membeli. NiatBeli memperkirakan apakah satu sesi kunjungan akan berakhir dengan pembelian.
